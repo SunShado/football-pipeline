@@ -1,0 +1,15 @@
+artifact_uri: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/ff8fca330c0b424181381773a20bf348/artifacts
+end_time: 1779904444597
+entry_point_name: ''
+experiment_id: '222870816282790061'
+lifecycle_stage: active
+run_id: ff8fca330c0b424181381773a20bf348
+run_name: xgboost
+run_uuid: ff8fca330c0b424181381773a20bf348
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779904442539
+status: 3
+tags: []
+user_id: chiragprabhakar

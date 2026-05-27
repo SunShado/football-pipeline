@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779904436251
+current_stage: None
+description: null
+last_updated_timestamp: 1779904436251
+name: football_baseline_majority
+run_id: 3aa81c6d6ca2453d98d83718bc5db15c
+run_link: null
+source: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/3aa81c6d6ca2453d98d83718bc5db15c/artifacts/baseline_majority
+status: READY
+status_message: null
+storage_location: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/3aa81c6d6ca2453d98d83718bc5db15c/artifacts/baseline_majority
+user_id: null
+version: 1

@@ -1,0 +1,159 @@
+# cloud/azure-deploy.yml
+# ─────────────────────────────────────────────────────────────
+# Azure Container Instances deployment
+# Deploys both the prediction API and the Streamlit dashboard.
+#
+# Prerequisites:
+#   az login
+#   az group create --name football-rg --location westeurope
+#
+# Deploy:
+#   az deployment group create \
+#     --resource-group football-rg \
+#     --template-file cloud/azure-deploy.yml \
+#     --parameters apiKey=$FOOTBALL_API_KEY
+# ─────────────────────────────────────────────────────────────
+
+$schema: https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#
+contentVersion: "1.0.0.0"
+
+parameters:
+  location:
+    type: string
+    defaultValue: westeurope
+  containerGroupName:
+    type: string
+    defaultValue: football-pipeline
+  apiKey:
+    type: securestring
+  imageTag:
+    type: string
+    defaultValue: latest
+  registryServer:
+    type: string
+    defaultValue: ghcr.io
+  registryUsername:
+    type: string
+  registryPassword:
+    type: securestring
+
+variables:
+  apiImage: "[concat(parameters('registryServer'), '/YOUR_USERNAME/football-pipeline/football-dashboard:', parameters('imageTag'))]"
+
+resources:
+  # ── Storage Account (for DuckDB persistence) ──────────────────────────────
+  - type: Microsoft.Storage/storageAccounts
+    apiVersion: "2023-01-01"
+    name: footballpipelinestorage
+    location: "[parameters('location')]"
+    sku:
+      name: Standard_LRS
+    kind: StorageV2
+    properties:
+      accessTier: Hot
+
+  # ── File Share ─────────────────────────────────────────────────────────────
+  - type: Microsoft.Storage/storageAccounts/fileServices/shares
+    apiVersion: "2023-01-01"
+    name: footballpipelinestorage/default/football-data
+    dependsOn:
+      - "[resourceId('Microsoft.Storage/storageAccounts', 'footballpipelinestorage')]"
+
+  # ── Container Group ────────────────────────────────────────────────────────
+  - type: Microsoft.ContainerInstance/containerGroups
+    apiVersion: "2023-05-01"
+    name: "[parameters('containerGroupName')]"
+    location: "[parameters('location')]"
+    dependsOn:
+      - "[resourceId('Microsoft.Storage/storageAccounts/fileServices/shares', 'footballpipelinestorage', 'default', 'football-data')]"
+    properties:
+      imageRegistryCredentials:
+        - server: "[parameters('registryServer')]"
+          username: "[parameters('registryUsername')]"
+          password: "[parameters('registryPassword')]"
+
+      containers:
+        # ── Prediction API container ────────────────────────────────────────
+        - name: prediction-api
+          properties:
+            image: "[variables('apiImage')]"
+            command:
+              - uvicorn
+              - api.serve:app
+              - "--host"
+              - "0.0.0.0"
+              - "--port"
+              - "8000"
+            resources:
+              requests:
+                cpu: 1
+                memoryInGb: 2
+            ports:
+              - port: 8000
+                protocol: TCP
+            environmentVariables:
+              - name: FOOTBALL_API_KEY
+                secureValue: "[parameters('apiKey')]"
+              - name: DUCKDB_PATH
+                value: /data/football.duckdb
+            volumeMounts:
+              - name: football-data
+                mountPath: /data
+            livenessProbe:
+              httpGet:
+                path: /health
+                port: 8000
+              initialDelaySeconds: 10
+              periodSeconds: 30
+
+        # ── Dashboard container ─────────────────────────────────────────────
+        - name: dashboard
+          properties:
+            image: "[variables('apiImage')]"
+            command:
+              - streamlit
+              - run
+              - dashboard/app.py
+              - "--server.port=8501"
+              - "--server.address=0.0.0.0"
+              - "--server.headless=true"
+            resources:
+              requests:
+                cpu: 0.5
+                memoryInGb: 1
+            ports:
+              - port: 8501
+                protocol: TCP
+            environmentVariables:
+              - name: DUCKDB_PATH
+                value: /data/football.duckdb
+            volumeMounts:
+              - name: football-data
+                mountPath: /data
+
+      volumes:
+        - name: football-data
+          azureFile:
+            shareName: football-data
+            storageAccountName: footballpipelinestorage
+            storageAccountKey: "[listKeys('footballpipelinestorage', '2023-01-01').keys[0].value]"
+
+      osType: Linux
+      restartPolicy: Always
+
+      ipAddress:
+        type: Public
+        dnsNameLabel: football-pipeline
+        ports:
+          - port: 8000
+            protocol: TCP
+          - port: 8501
+            protocol: TCP
+
+outputs:
+  apiUrl:
+    type: string
+    value: "[concat('http://', reference(parameters('containerGroupName')).ipAddress.fqdn, ':8000')]"
+  dashboardUrl:
+    type: string
+    value: "[concat('http://', reference(parameters('containerGroupName')).ipAddress.fqdn, ':8501')]"

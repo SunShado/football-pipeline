@@ -1,0 +1,1 @@
+"""Football pipeline ingestion package."""

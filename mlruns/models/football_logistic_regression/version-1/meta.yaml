@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779904437971
+current_stage: None
+description: null
+last_updated_timestamp: 1779904437971
+name: football_logistic_regression
+run_id: 21324754baf541f4a0a6f907896bce9c
+run_link: null
+source: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/21324754baf541f4a0a6f907896bce9c/artifacts/logistic_regression
+status: READY
+status_message: null
+storage_location: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/21324754baf541f4a0a6f907896bce9c/artifacts/logistic_regression
+user_id: null
+version: 1

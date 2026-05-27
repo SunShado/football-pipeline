@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779904571573
+current_stage: None
+description: null
+last_updated_timestamp: 1779904571573
+name: football_gradient_boosting
+run_id: f250f4eb88d140afa49c10c1d90fc7c5
+run_link: null
+source: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/f250f4eb88d140afa49c10c1d90fc7c5/artifacts/gradient_boosting
+status: READY
+status_message: null
+storage_location: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/f250f4eb88d140afa49c10c1d90fc7c5/artifacts/gradient_boosting
+user_id: null
+version: 2

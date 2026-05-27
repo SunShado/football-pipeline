@@ -1,0 +1,15 @@
+artifact_uri: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/21324754baf541f4a0a6f907896bce9c/artifacts
+end_time: 1779904437975
+entry_point_name: ''
+experiment_id: '222870816282790061'
+lifecycle_stage: active
+run_id: 21324754baf541f4a0a6f907896bce9c
+run_name: logistic_regression
+run_uuid: 21324754baf541f4a0a6f907896bce9c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779904436255
+status: 3
+tags: []
+user_id: chiragprabhakar

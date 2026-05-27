@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779904569071
+current_stage: None
+description: null
+last_updated_timestamp: 1779904569071
+name: football_random_forest
+run_id: 0fc615e1448349b296e0ad32fd946806
+run_link: null
+source: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/0fc615e1448349b296e0ad32fd946806/artifacts/random_forest
+status: READY
+status_message: null
+storage_location: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/0fc615e1448349b296e0ad32fd946806/artifacts/random_forest
+user_id: null
+version: 2

@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779904573353
+current_stage: None
+description: null
+last_updated_timestamp: 1779904573353
+name: football_xgboost
+run_id: 7402ce8276e247c5a91b00b28206b136
+run_link: null
+source: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/7402ce8276e247c5a91b00b28206b136/artifacts/xgboost
+status: READY
+status_message: null
+storage_location: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/7402ce8276e247c5a91b00b28206b136/artifacts/xgboost
+user_id: null
+version: 2

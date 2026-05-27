@@ -1,0 +1,15 @@
+artifact_uri: /Users/chiragprabhakar/Documents/Football Projects/Football_p1/football-pipeline/mlruns/222870816282790061/3aa81c6d6ca2453d98d83718bc5db15c/artifacts
+end_time: 1779904436254
+entry_point_name: ''
+experiment_id: '222870816282790061'
+lifecycle_stage: active
+run_id: 3aa81c6d6ca2453d98d83718bc5db15c
+run_name: baseline_majority
+run_uuid: 3aa81c6d6ca2453d98d83718bc5db15c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779904433807
+status: 3
+tags: []
+user_id: chiragprabhakar
